@@ -45,7 +45,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@activity('Get the table names').output.value",
+						"value": "@activity('Read the table names').output.value",
 						"type": "Expression"
 					},
 					"activities": [

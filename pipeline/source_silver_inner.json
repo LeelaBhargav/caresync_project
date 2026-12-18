@@ -184,6 +184,14 @@
 						"table_name": {
 							"value": "@activity('read table names').output.firstRow.silver_table_name",
 							"type": "Expression"
+						},
+						"load_type": {
+							"value": "@activity('read table names').output.firstRow.load_type",
+							"type": "Expression"
+						},
+						"merge_keys": {
+							"value": "@coalesce(activity('read table names').output.firstRow.watermark_column,'')",
+							"type": "Expression"
 						}
 					}
 				},

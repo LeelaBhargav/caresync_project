@@ -139,6 +139,35 @@
 								}
 							}
 						}
+					},
+					{
+						"name": "Execute send email",
+						"type": "ExecutePipeline",
+						"dependsOn": [
+							{
+								"activity": "Execute silver to gold",
+								"dependencyConditions": [
+									"Completed"
+								]
+							}
+						],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "send_email",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"adf_run_id": {
+									"value": "@pipeline().RunId",
+									"type": "Expression"
+								}
+							}
+						}
 					}
 				],
 				"policy": {
@@ -148,7 +177,8 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/Source_silver_main')]",
-				"[concat(variables('factoryId'), '/pipelines/Silver_to_gold_main')]"
+				"[concat(variables('factoryId'), '/pipelines/Silver_to_gold_main')]",
+				"[concat(variables('factoryId'), '/pipelines/send_email')]"
 			]
 		},
 		{
@@ -1451,7 +1481,7 @@
 						"typeProperties": {
 							"variableName": "logic_app_body",
 							"value": {
-								"value": "{\n\"subject\":\"@{variables('email_subject')}\",\n\"email_recepients\":\"@{pipeline().globalParameters.email_recipient}\",\n\"body_header\":\"@{variables('body_header')}\",\n\"body_footer\":\"@{variables('body_footer')}\",\n\"status_table\":@{activity('read all the table status').output.value}\n}",
+								"value": "{\n\"subject\":\"@{variables('email_subject')}\",\n\"email_recepients\":\"@{pipeline().globalParameters.email_recipient}\",\n\"body_header\":\"@{variables('body_header')}\",\n\"body_footer\":\"@{variables('body_footer')}\",\n\"status table\":@{activity('read all the table status').output.value}\n}",
 								"type": "Expression"
 							}
 						}

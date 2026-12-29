@@ -1363,7 +1363,14 @@
 					{
 						"name": "set email subject",
 						"type": "SetVariable",
-						"dependsOn": [],
+						"dependsOn": [
+							{
+								"activity": "count all the success tables",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
 						"policy": {
 							"secureOutput": false,
 							"secureInput": false
@@ -1372,7 +1379,79 @@
 						"typeProperties": {
 							"variableName": "email_subject",
 							"value": {
-								"value": "@{pipeline().globalParameters.env} |SUCCESS |CARE SYNC MASTER RUN|",
+								"value": "@{pipeline().globalParameters.env} |@{if(greater(activity('count all the success tables').output.firstRow.count,0),'FAILURE','SUCCESS')} |CARE SYNC MASTER RUN|",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "count all the success tables",
+						"type": "Lookup",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "AzureSqlSource",
+								"sqlReaderQuery": {
+									"value": "select count(*) as count from ctrl.audit_log \nwhere adf_run_id = '@{pipeline().parameters.adf_run_id}'\nand status != 'SUCCESS'",
+									"type": "Expression"
+								},
+								"queryTimeout": "02:00:00",
+								"partitionOption": "None"
+							},
+							"dataset": {
+								"referenceName": "ds_AzureSqlTable",
+								"type": "DatasetReference",
+								"parameters": {}
+							},
+							"firstRowOnly": true
+						}
+					},
+					{
+						"name": "logic_app_body",
+						"type": "SetVariable",
+						"dependsOn": [
+							{
+								"activity": "read all the table status",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							},
+							{
+								"activity": "set email header",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							},
+							{
+								"activity": "set email footer",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							},
+							{
+								"activity": "set email subject",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "logic_app_body",
+							"value": {
+								"value": "{\n\"subject\":\"@{variables('email_subject')}\",\n\"email_receipients\":\"@{pipeline().globalParameters.email_recipient}\",\n\"body_header\":\"@{variables('body_header')}\",\n\"body_footer\":\"@{variables('body_footer')}\",\n\"status_table\": activity('read all the table status').output.value\n}",
 								"type": "Expression"
 							}
 						}
@@ -1384,7 +1463,7 @@
 				"parameters": {
 					"adf_run_id": {
 						"type": "string",
-						"defaultValue": "c55322bf-7ec9-4c59-ae33-1e325572e8ec"
+						"defaultValue": "bfe11885-431d-43e3-8cff-362d60723910"
 					}
 				},
 				"variables": {
@@ -1395,6 +1474,9 @@
 						"type": "String"
 					},
 					"email_subject": {
+						"type": "String"
+					},
+					"logic_app_body": {
 						"type": "String"
 					}
 				},

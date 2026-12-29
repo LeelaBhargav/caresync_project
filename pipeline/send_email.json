@@ -58,6 +58,23 @@
 					"variableName": "body_footer",
 					"value": "For any support please reach out to abd@gmail.com"
 				}
+			},
+			{
+				"name": "set email subject",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "email_subject",
+					"value": {
+						"value": "@{pipeline().globalParameters.env} |SUCCESS |CARE SYNC MASTER RUN|",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
@@ -71,6 +88,9 @@
 				"type": "String"
 			},
 			"body_footer": {
+				"type": "String"
+			},
+			"email_subject": {
 				"type": "String"
 			}
 		},

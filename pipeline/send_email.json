@@ -78,7 +78,7 @@
 				"typeProperties": {
 					"variableName": "email_subject",
 					"value": {
-						"value": "@{pipeline().globalParameters.env} |@{if(greater(activity('count all the success tables').output.firstRow.count,0),'FAILURE','SUCCESS')} |CARE SYNC MASTER RUN|",
+						"value": "@{pipeline().globalParameters.env} |@{if(greater(activity('count all the success tables').output.firstRow,0),'FAILURE','SUCCESS')} |CARE SYNC MASTER RUN|",
 						"type": "Expression"
 					}
 				}

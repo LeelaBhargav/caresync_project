@@ -1,0 +1,12 @@
+{
+	"name": "caresyncDF",
+	"properties": {
+		"globalParameters": {
+			"email_recipient": {
+				"type": "string",
+				"value": "leelabhargav2001@gmail.com"
+			}
+		}
+	},
+	"location": "eastus"
+}

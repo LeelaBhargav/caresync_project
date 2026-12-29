@@ -1,0 +1,32 @@
+{
+	"name": "TRG_CARESYNC",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "Master_pipeline",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Day",
+				"interval": 1,
+				"startTime": "2026-12-29T18:19:00",
+				"timeZone": "India Standard Time",
+				"schedule": {
+					"minutes": [
+						1
+					],
+					"hours": [
+						7
+					]
+				}
+			}
+		}
+	}
+}
